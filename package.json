@@ -18,7 +18,7 @@
     "url": "git+https://github.com/GreatWizard/guillaume.gerard.pm.git"
   },
   "scripts": {
-    "update": "git submodule update --remote --merge",
+    "update": "git -C themes/LoveIt fetch --tags origin && git -C themes/LoveIt checkout $(git -C themes/LoveIt tag -l 'v*' --sort=-v:refname | head -n 1)",
     "latex": "cd scripts && node latex-tags.js > tags.tex && lualatex Guillaume_GERARD_Resume.tex && mv Guillaume_GERARD_Resume.pdf ../content/resume/"
   },
   "devDependencies": {
