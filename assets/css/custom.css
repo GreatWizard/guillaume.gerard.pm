@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css?family=Fira+Mono:400,700&display=swap&subset=latin-ext");
+
+/* Variable overrides, formerly assets/css/_override.scss. */
+:root {
+  --code-font-family: "Fira Mono", "Source Code Pro", Menlo, Consolas, Monaco, monospace;
+  --global-font-secondary-color: #8f8f99;
+}
+
+[theme=dark] {
+  --global-font-secondary-color: #767678;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  body:not([theme]) {
+    --global-font-secondary-color: #767678;
+  }
+}
+
+/* Site styles, formerly assets/css/_custom.scss. */
+header .logo {
+  height: 3rem;
+  width: 3rem;
+  vertical-align: middle;
+  animation: huerotate 10s infinite linear;
+}
+
+@keyframes huerotate {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(-360deg);
+  }
+}
+
+.home-avatar img {
+  transform: rotate(36deg);
+}
+
+.home .summary .featured-image-preview {
+  padding: 250px 0 0 !important;
+}
+
+.home[data-home="posts"] .summary .featured-image-preview {
+  padding: 250px 0 0 !important;
+}
+
+.resume {
+  padding-bottom: 5rem;
+}
+
+.resume .home-profile {
+  transform: translateY(0);
+  padding: 2rem 0 0.5rem;
+  text-align: center;
+}
+
+.resume .home-profile .home-avatar {
+  padding: 0.5rem;
+}
+
+.resume .home-profile .home-avatar img {
+  display: inline-block;
+  width: 6rem;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 100%;
+  box-shadow: 0 0 0 0.3618em rgba(0, 0, 0, 0.05);
+  transition: all 0.4s ease;
+}
+
+.resume .home-profile .home-avatar img:hover {
+  position: relative;
+  transform: translateY(-0.75rem);
+}
+
+.resume .home-profile .links {
+  padding: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.resume .home-profile .links a * {
+  vertical-align: text-bottom;
+}
+
+.resume .home-profile .links img {
+  height: 1.5rem;
+  padding: 0 0.25rem;
+}
+
+.resume .pdf {
+  padding-top: 1rem;
+  max-height: 100vh;
+  min-height: 800px;
+  width: 100%;
+}
+
+.single .featured-image img {
+  object-fit: cover;
+  max-height: 350px;
+}
+
+.single.talk .featured-image img {
+  max-height: inherit;
+}
+
+.archive .archive-item-date {
+  width: 6em;
+}
+
+.footer {
+  margin-bottom: 1.5rem;
+}
