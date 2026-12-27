@@ -1,6 +1,25 @@
 \documentclass{moderncv}
-\moderncvstyle{classic}
 \moderncvcolor{blue}
+\moderncvicons{symbols}
+% classic style color scheme
+\colorlet{lastnamecolor}{color2}
+\colorlet{namecolor}{lastnamecolor}
+\colorlet{headrulecolor}{lastnamecolor!50}
+\colorlet{firstnamecolor}{lastnamecolor!50}
+\colorlet{titlecolor}{color2}
+\colorlet{addresscolor}{color2}
+\colorlet{quotecolor}{color1}
+\colorlet{pictureframecolor}{color1}
+\colorlet{bodyrulecolor}{color1}
+\colorlet{sectioncolor}{color1}
+\colorlet{subsectioncolor}{color1}
+\colorlet{hintstylecolor}{color0}
+\colorlet{letterclosingcolor}{color2}
+\colorlet{skillmatrixfullcolor}{color1}
+\colorlet{skillmatrixemptycolor}{color2!30}
+% classic header and footer, vertical timeline body
+\moderncvhead[left,details]{1}
+\moderncvbody{6}
 
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
@@ -21,10 +40,6 @@
 \FPdiv\myage{\result}{365.2425}
 \FPtrunc\myage{\myage}{0}
 
-\usepackage{moderntimeline}
-\tlmaxdates{2008}{2013}
-\definecolor{timelinecolor}{RGB}{67,115,182}
-
 \input{tags.tex}
 
 \firstname{Guillaume}
@@ -38,18 +53,14 @@
 
 \maketitle
 
-\setlength{\parskip}{1em}
+\setlength{\parskip}{0.5em}
 
 \section{Professional experience}
 
-\cvline{Full-time\\since July 2022\\Remote}{
-	\textbf{CrowdStrike -- Senior Engineer}\newline~
-}
+\cventry{July 2022--present}{Senior Engineer}{CrowdStrike}{Remote (France)}{}{}
 
-\cvline{Full-time\\8 years\\Remote}{
-	\textbf{Ultimate Software/UKG -- Principal Software Engineer (since 2020)}\newline~
-	\textbf{PeopleDoc/Ultimate Software -- Lead Software Engineer (since 2017)}\newline~
-	\textbf{Novapost/PeopleDoc -- Frontend Software Engineer}\newline~
+\cventry{2014--2022}{Principal Software Engineer (since 2020)}{Ultimate Software/UKG}{Remote}{}{%
+	\textbf{PeopleDoc/Ultimate Software -- Lead Software Engineer since 2017}, \textbf{Novapost/PeopleDoc -- Frontend Software Engineer} before that.\newline~
 	\jstag~\emberjstag~\stenciljstag~\internationalizationtag~\accessibilitytag~\pythontag~\djangotag~\websockettag~\apitag\newline~
 	\cicdtag~\circlecitag~\githubactionstag~\kubernetestag~\amazonsthreetag~\gcptag~\newline~
 	Set up \textbf{Continuous Integration} and \textbf{Continuous Deployment} workflows with \textbf{GitHub Actions} and on \textbf{Amazon S3}, and migrated the deployment process to \textbf{Google Cloud Platform} with \textbf{Kubernetes}.\newline~
@@ -59,27 +70,22 @@
 	Created and maintained multiple \textbf{EmberJS addons} to manage the UI component framework, translations, API communication layer, CI configuration and various tools, using agile methodologies. \textbf{Design API} with backend developers and \textbf{tests} at all levels (unit, integration, acceptance, end-to-end).
 }
 
-\cvline{Internship and Full-time\\17 months\\Seclin, France}{
-	\textbf{Atos Worldline}
+\cventry{}{Application Manager}{Atos Worldline}{Seclin, France}{}{Internship and full-time, 17 months.\newline~
 	\jstag~\backbonetag~\javatag~\springtag~\hibernatetag~\estag~\newline~
-	Realization of the information system for structures that bring together young people looking for work and businesses.\newline~
-	\textbf{Application Manager} : \textbf{SCRUM} methodology, working on the \textbf{technical design}, \textbf{developing} with \textbf{very high time constraints}, \textbf{improving usability}, \textbf{delivering} the project on the test servers and production.
+	Realization of the information system for structures that bring together young people looking for work and businesses, using \textbf{SCRUM} methodology: \textbf{technical design}, \textbf{development} under \textbf{very high time constraints}, \textbf{usability improvements}, \textbf{delivery} to test servers and production.
 }
 
-\cvline{Industrial Project\\during my master\\Luxembourg}{
-	\textbf{Lineheart}
+\cventry{}{Lineheart}{}{Luxembourg}{}{Industrial project during my master.\newline~
 	\objectivectag~\iostag~\sqlitetag~\newline~
 	Mobile application developed in a team of 5 people to follow the news from Lineheart.
 }
 
-\cvline{Internship\\3 months\\Nancy, France}{
-	\textbf{Thém-is}
+\cventry{}{Thém-is}{}{Nancy, France}{}{Internship, 3 months.\newline~
 	\javatag~\androidtag~\sqlitetag~\lotusnotestag~\newline~
-	Mobile application in order to help on mobility management at D Medica.
+	Mobile application to help mobility management at D Medica.
 }
 
-\cvline{Internship\\2 months\\Nancy, France}{
-	\textbf{INRIA / LORIA}
+\cventry{}{INRIA / LORIA}{}{Nancy, France}{}{Internship, 2 months.\newline~
 	\javatag~\eclipseplugintag~\newline~
 	Development of an Eclipse plugin that supports the YANG language within a research team.
 }
@@ -104,67 +110,37 @@
 
 \section{Skills}
 
-\cvline{Frontend}{
-	\textbf{Accessibility},
-	\textbf{JavaScript},
-	\textbf{EmberJS},
-	\textbf{StencilJS},
-	\textbf{Vue.js},
-	\textbf{React},
-	\textbf{Python},
-	\textbf{Django},
-	\textbf{SASS},
-	\textbf{LESS}
-}
-
-\cvline{System}{
-	\textbf{NodeJS},
-	Java,
-	Android,
-	JEE,
-	Hibernate,
-	Objective-C,
-	C\#,
-	C,
-	Shell Script
-}
-
-\cvline{Databases \& Services}{
-	PostgreSQL,
-	Redis,
-	MySQL,
-	SQLite,
-	Oracle
-}
-
-\cvline{Architecture}{
-	\textbf{Single Page Applications},
-	\textbf{REST API},
-	\textbf{WebSocket API},
-	Service Oriented Architecture,
-	Microservices,
-	\textbf{Unit \& E2E tests},
-	\textbf{Continuous Integration \& Continuous Deployment},
-	\textbf{GIT},
-	BEM,
-	\textbf{Docker},
-	\textbf{CircleCI},
-	\textbf{GitHub Action},
-	\textbf{Amazon S3},
-	\textbf{Google Cloud Platform},
-	\textbf{Kubernetes}
-}
-
-\cvline{Methodology}{
-	\textbf{Scrum},
-	\textbf{Kanban}
-}
-
-\cvline{Languages}{
-	French,
-	English (TOEIC: 850) and technical vocabulary,
-	German (school)
-}
+\cvskilllegend*[1em]{}
+\cvskillhead[-0.1em]
+\cvskillentry*{Language:}{5}{JavaScript}{}{}
+\cvskillentry{}{5}{EmberJS}{}{}
+\cvskillentry{}{4}{StencilJS}{}{}
+\cvskillentry{}{3}{Vue.js}{}{}
+\cvskillentry{}{3}{React}{}{}
+\cvskillentry{}{4}{Python}{}{}
+\cvskillentry{}{3}{Django}{}{}
+\cvskillentry{}{4}{Accessibility}{}{}
+\cvskillentry*{System:}{4}{NodeJS}{}{}
+\cvskillentry{}{4}{Shell Script}{}{}
+\cvskillentry{}{3}{Java}{}{}
+\cvskillentry*{Databases \& Services:}{3}{PostgreSQL}{}{}
+\cvskillentry{}{3}{MySQL}{}{}
+\cvskillentry{}{2}{Redis}{}{}
+\cvskillentry{}{2}{SQLite}{}{}
+\cvskillentry*{Architecture:}{5}{Single Page Applications}{}{}
+\cvskillentry{}{5}{REST API}{}{}
+\cvskillentry{}{4}{WebSocket API}{}{}
+\cvskillentry{}{5}{Git}{}{}
+\cvskillentry{}{4}{Continuous Integration \& Deployment}{}{}
+\cvskillentry{}{4}{Docker}{}{}
+\cvskillentry{}{3}{Kubernetes}{}{}
+\cvskillentry{}{3}{Google Cloud Platform}{}{}
+\cvskillentry{}{3}{Amazon S3}{}{}
+\cvskillentry*{Methods:}{4}{Scrum}{}{}
+\cvskillentry{}{3}{Kanban}{}{}
+\cvskillentry*{Languages:}{5}{French (native)}{}{}
+\cvskillentry{}{4}{English (TOEIC 850)}{}{}
+\cvskillentry{}{2}{German (school)}{}{}
 
 \section{Conferences}
 
@@ -180,9 +156,9 @@
 
 \section{Education}
 
-\tllabelcventry[timelinecolor]{2010}{2013}{2010}{IT Master at TELECOM Nancy / ESIAL}{}{}{}{Software Engineering Specialization -- Université de Lorraine, France}
+\cventry{2010--2013}{IT Master}{TELECOM Nancy / ESIAL}{Nancy, France}{}{Software Engineering Specialization -- Université de Lorraine, France}
 
-\tllabelcventry[timelinecolor]{2008}{2010}{2008}{Associate's Degree in Software Development -- DUT informatique}{}{}{}{IUT Charlemagne -- Nancy, France}
+\cventry{2008--2010}{Associate's Degree in Software Development}{DUT informatique}{Nancy, France}{}{IUT Charlemagne}
 
 \section{Hobbies}
 
