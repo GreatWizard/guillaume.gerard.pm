@@ -1,39 +1,31 @@
 \documentclass{moderncv}
-\definecolor{black}{HTML}{000000}
-% Alucard palette
-\definecolor{alucardbackground}{HTML}{FFFBEB}
-\definecolor{alucardforeground}{HTML}{1F1F1F}
-\definecolor{alucardcurrentline}{HTML}{6C664B}
-\definecolor{alucardselection}{HTML}{CFCFDE}
-\definecolor{alucardcomment}{HTML}{6C664B}
-\definecolor{alucardcyan}{HTML}{036A96}
-\definecolor{alucardgreen}{HTML}{14710A}
-\definecolor{alucardorange}{HTML}{A34D14}
-\definecolor{alucardpink}{HTML}{A3144D}
-\definecolor{alucardpurple}{HTML}{644AC9}
-\definecolor{alucardred}{HTML}{CB3A2A}
-\definecolor{alucardyellow}{HTML}{846E15}
+% CV palette
+\definecolor{cvprimary}{HTML}{16324F}
+\definecolor{cvaccent}{HTML}{0F766E}
+\definecolor{cvtext}{HTML}{1F2937}
+\definecolor{cvmuted}{HTML}{64748B}
+\definecolor{cvrule}{HTML}{CBD5E1}
 
-\colorlet{color0}{black}
-\colorlet{color1}{alucardcyan}
-\colorlet{color2}{alucardpurple}
+\colorlet{color0}{cvtext}
+\colorlet{color1}{cvprimary}
+\colorlet{color2}{cvaccent}
 \moderncvicons{symbols}
 % classic style color scheme
-\colorlet{lastnamecolor}{black}
-\colorlet{namecolor}{black}
-\colorlet{firstnamecolor}{black}
-\colorlet{titlecolor}{alucardcomment}
-\colorlet{addresscolor}{alucardcomment}
-\colorlet{headrulecolor}{alucardcyan}
-\colorlet{sectioncolor}{alucardcyan}
-\colorlet{subsectioncolor}{alucardcyan}
-\colorlet{bodyrulecolor}{alucardcyan}
-\colorlet{quotecolor}{alucardcyan}
-\colorlet{pictureframecolor}{alucardcyan}
-\colorlet{letterclosingcolor}{alucardcomment}
-\colorlet{hintstylecolor}{black}
-\colorlet{skillmatrixfullcolor}{alucardcyan}
-\colorlet{skillmatrixemptycolor}{black}
+\colorlet{lastnamecolor}{cvprimary}
+\colorlet{namecolor}{cvprimary}
+\colorlet{firstnamecolor}{cvprimary}
+\colorlet{titlecolor}{cvmuted}
+\colorlet{addresscolor}{cvmuted}
+\colorlet{headrulecolor}{cvprimary}
+\colorlet{sectioncolor}{cvprimary}
+\colorlet{subsectioncolor}{cvaccent}
+\colorlet{bodyrulecolor}{cvrule}
+\colorlet{quotecolor}{cvaccent}
+\colorlet{pictureframecolor}{cvprimary}
+\colorlet{letterclosingcolor}{cvmuted}
+\colorlet{hintstylecolor}{cvmuted}
+\colorlet{skillmatrixfullcolor}{cvprimary}
+\colorlet{skillmatrixemptycolor}{cvrule}
 % classic header and footer, vertical timeline body
 \moderncvhead[left,details]{1}
 \moderncvbody{6}
@@ -41,24 +33,25 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
-
-\AtBeginDocument{\usepackage{href-ul}}
+\usepackage{href-ul}
+\usepackage{ragged2e}
 
 \usepackage[scale=0.8]{geometry}
 \geometry{hmargin=1.5cm, vmargin=0.75cm}
 \setlength{\hintscolumnwidth}{3.5cm}
-\recomputelengths
+\recomputelengths%
 
-\usepackage{datenumber, fp}
-\newcounter{birthday}
-\newcounter{today}
-\setmydatenumber{birthday}{1989}{11}{11}
-\setmydatenumber{today}{\the\year}{\the\month}{\the\day}
-\FPsub\result{\thetoday}{\thebirthday}
-\FPdiv\myage{\result}{365.2425}
-\FPtrunc\myage{\myage}{0}
-
-\input{tags.tex}
+% Keyword badges: colored text on a light background.
+% Regular PDF text (unlike TikZ badges), so ATS extraction keeps reading order.
+\definecolor{taglang}{HTML}{16324F}
+\definecolor{tagframework}{HTML}{0F766E}
+\definecolor{tagdevops}{HTML}{3B5BA5}
+\definecolor{tagdata}{HTML}{4D7C0F}
+\definecolor{tagplatform}{HTML}{B45309}
+\definecolor{tagcross}{HTML}{9F3A5D}
+\definecolor{tagbackground}{HTML}{F1F5F9}
+\setlength{\fboxsep}{2.5pt}
+\newcommand{\tag}[2][taglang]{\colorbox{tagbackground}{\textcolor{#1}{\textbf{\scriptsize #2}}}}
 
 \newenvironment{experienceitems}
   {%
@@ -77,179 +70,218 @@
 \familyname{GÉRARD}
 \title{Principal Software Engineer}
 \email{guillaume.gerard88@gmail.com}
-\extrainfo{\href{https://guillaume.gerard.pm}{guillaume.gerard.pm}\\ \myage~y.o.\\ Remote}
+\extrainfo{
+	\homepagesymbol\href{https://guillaume.gerard.pm}{guillaume.gerard.pm}
+	\\\githubsocialsymbol\href{https://github.com/GreatWizard}{github.com/GreatWizard}
+	\\\linkedinsocialsymbol\href{https://www.linkedin.com/in/guillaume-g\%C3\%A9rard-0263b946/}{linkedin.com/in/guillaume-gérard-0263b946/}
+	\\Remote, France
+}
 \nopagenumbers{}
 
 \begin{document}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 
 \maketitle
 
 \setlength{\parskip}{0.5em}
 
-\section{Professional experience}
+\section{Professional Experience}
 
-\cventry[0.55em]{2022--present}{Senior Engineer}{CrowdStrike}{Remote}{}{}
+\cventry[0.55em]{2022--Present}{Senior Engineer}{CrowdStrike}{Remote}{}{%
+	\justifying%
+	\begin{raggedright}
+	\tag{JavaScript} \tag[tagframework]{EmberJS} \tag[tagframework]{LitElement} \tag[tagframework]{React} \tag[tagframework]{Tailwind CSS} \tag{GO}\\[0.25em]
+	\tag[tagcross]{Internationalization} \tag[tagcross]{Accessibility} \tag[tagcross]{AI-assisted development}\\[0.25em]
+	\tag[tagdata]{REST API} \tag[tagdata]{GraphQL} \tag[tagdata]{WebSocket} \tag[tagdevops]{CI/CD}
+	\end{raggedright}
+}
 
 \cventry[0.55em]{2014--2022}{Principal Software Engineer (since 2020)}{Ultimate Software/UKG}{Remote}{}{%
-	\raggedright
-	\textbf{PeopleDoc/Ultimate Software -- Lead Software Engineer since 2017}, \textbf{Novapost/PeopleDoc -- Frontend Software Engineer} before that.
+	\justifying%
+	\textbf{PeopleDoc/Ultimate Software --- Lead Software Engineer since 2017}, \textbf{Novapost/PeopleDoc --- Frontend Software Engineer} before that.
 	\\[0.35em]
-	\jstag~\emberjstag~\stenciljstag~\internationalizationtag~\accessibilitytag~\pythontag~\djangotag~\websockettag~\apitag\\[0.25em]
-	\cicdtag~\circlecitag~\githubactionstag~\kubernetestag~\amazonsthreetag~\gcptag\\[0.25em]
+	\begin{raggedright}
+	\tag{JavaScript} \tag[tagframework]{EmberJS} \tag[tagframework]{StencilJS} \tag{Python} \tag[tagframework]{Django}\\[0.25em]
+	\tag[tagcross]{Internationalization} \tag[tagcross]{Accessibility} \tag[tagdata]{WebSocket} \tag[tagdata]{REST API}\\[0.25em]
+	\tag[tagdevops]{CI/CD} \tag[tagdevops]{CircleCI} \tag[tagdevops]{GitHub Actions} \tag[tagdevops]{Kubernetes} \tag[tagdevops]{Amazon S3} \tag[tagdevops]{Google Cloud Platform}\\[0.25em]
+	\end{raggedright}
 	\begin{experienceitems}
 		\item Set up \textbf{Continuous Integration} and \textbf{Continuous Deployment} workflows with \textbf{GitHub Actions} and on \textbf{Amazon S3}, and migrated the deployment process to \textbf{Google Cloud Platform} with \textbf{Kubernetes}.
 		\item Created a frontend chatbot as \textbf{web component} using \textbf{StencilJS} based on \textbf{WebSocket API}.
-		\item \textbf{Leading the JS Guild} at PeopleDoc: one dedicated day each week with all JavaScript developers on internal libraries, \textbf{good practices}, technical standards documentation and \textbf{newcomer training} on EmberJS.
-		\item Developed the \textbf{PeopleDoc Design System} (2015-2016) with UX/UI designers, with accessibility during development and user testing.
-		\item Developed the \textbf{new employee portal} (2017-2018), the \textbf{form builder and filler libraries} (2016-2017) and the \textbf{MyPeopleDoc vault} (2014-2015).
+		\item \textbf{Leading the JS Guild} at PeopleDoc: one dedicated day each week with all JavaScript developers on internal libraries, \textbf{good practices}, technical standards documentation and \textbf{newcomer training} on EmberJS.\@
+		\item Developed the \textbf{PeopleDoc Design System} (2015--2016) with UX/UI designers, with accessibility during development and user testing.
+		\item Developed the \textbf{new employee portal} (2017--2018), the \textbf{form builder and filler libraries} (2016--2017) and the \textbf{MyPeopleDoc vault} (2014--2015).
 		\item Created and maintained multiple \textbf{EmberJS addons} to manage the UI component framework, translations, API communication layer, CI configuration and various tools, using agile methodologies. \textbf{Design API} with backend developers and \textbf{tests} at all levels (unit, integration, acceptance, end-to-end).
 	\end{experienceitems}
 }
 
 \cventry[0.55em]{2012--2014}{Application Manager}{Atos Worldline}{Seclin, France}{}{%
-	\raggedright Internship and full-time, 17 months.\\[0.35em]
-	\jstag~\backbonetag~\javatag~\springtag~\hibernatetag~\estag\\[0.35em]
+	\justifying%
+	Internship and full-time, 17 months.\\[0.35em]
+	\begin{raggedright}
+	\tag{JavaScript} \tag[tagframework]{BackboneJS} \tag{Java} \tag[tagframework]{Spring} \tag[tagframework]{Hibernate} \tag[tagdata]{ElasticSearch}\\[0.35em]
+	\end{raggedright}
 	Realization of the information system for structures that bring together young people looking for work and businesses, using \textbf{SCRUM} methodology: \textbf{technical design}, \textbf{development} under \textbf{very high time constraints}, \textbf{usability improvements}, \textbf{delivery} to test servers and production.
 }
 
 \cventry[0.55em]{2011}{Lineheart}{}{Luxembourg}{}{%
-	\raggedright Industrial project during my master.\\[0.35em]
-	\objectivectag~\iostag~\sqlitetag\\[0.35em]
+	\justifying%
+	Industrial project during my master.\\[0.35em]
+	\begin{raggedright}
+	\tag{Objective-C} \tag[tagplatform]{iOS} \tag[tagdata]{SQLite}\\[0.35em]
+	\end{raggedright}
 	Mobile application developed in a team of 5 people to follow the news from Lineheart.
 }
 
 \cventry[0.55em]{2010}{Thém-is}{}{Nancy, France}{}{%
-	\raggedright Internship, 3 months.\\[0.35em]
-	\javatag~\androidtag~\sqlitetag~\lotusnotestag\\[0.35em]
+	\justifying%
+	Internship, 3 months.\\[0.35em]
+	\begin{raggedright}
+	\tag{Java} \tag[tagplatform]{Android} \tag[tagdata]{SQLite} \tag[cvmuted]{Lotus Notes}\\[0.35em]
+	\end{raggedright}
 	Mobile application to help mobility management at D Medica.
 }
 
 \cventry[0.55em]{2009}{INRIA / LORIA}{}{Nancy, France}{}{%
-	\raggedright Internship, 2 months.\\[0.35em]
-	\javatag~\eclipseplugintag\\[0.35em]
+	\justifying%
+	Internship, 2 months.\\[0.35em]
+	\begin{raggedright}
+	\tag{Java} \tag[cvmuted]{Eclipse Plugin}\\[0.35em]
+	\end{raggedright}
 	Development of an Eclipse plugin that supports the YANG language within a research team.
 }
 
-\section{Open source}
+\clearpage
+
+\section{Open Source}
 
 \cvline[0.5em]{Developments}{%
-	\begin{minipage}[t]{\linewidth}
-	\textbf{\href{https://github.com/GreatWizard/reliure}{Reliure}} \jstag~\nodejstag~\newline~
-	Bind your books for e-readers. It compiles Microsoft Word DOCX, LibreOffice ODT, Markdown, LaTeX files in epub, mobi and pdf with a lot of customization.\\[0.35em]
-	\textbf{\href{https://github.com/GreatWizard/coverage-diff-action}{coverage-diff-action}} \jstag~\githubactionstag~\newline~
-	Github Action that publish diff coverage report as PR comment, and create a coverage badge to display on the readme.\\[0.35em]
-	\textbf{\href{https://github.com/GreatWizard/ember-circleci}{ember-circleci}} \jstag~\emberjstag~\newline~
-	CircleCI configuration generator for your Ember projects.\\[0.35em]
-	\textbf{\href{https://github.com/peopledoc/ember-reading-time}{ember-reading-time}} \jstag~\emberjstag~\newline~
-	Medium-like reading time estimation for EmberJS.\\[0.35em]
-	\textbf{\href{https://github.com/peopledoc/ember-slugify}{ember-slugify}} \jstag~\emberjstag~\newline~
-	Library to slugify your strings within Ember.\\[0.35em]
-	\textbf{\href{https://github.com/peopledoc/ember-feature-controls}{ember-feature-controls}} \jstag~\emberjstag~\newline~
-	Hot plug your features: it provides an administration panel to enable or disable feature flags.\\[0.35em]
-	\textbf{\href{https://github.com/GreatWizard/notosans-fontface}{notosans-fontface}} \jstag~\csstag~\sasstag~\lesstag~\stylustag~\newline~
-	A simple package providing the Noto Sans font face.\\[0.35em]
-	\textbf{\href{https://github.com/GreatWizard/lan-play-status}{Lan-Play.com}} \jstag~\vuejstag~\internationalizationtag~\newline~
-	List of servers for playing LAN games through Internet.
-	\end{minipage}
+	\begin{experienceitems}
+		\item \textbf{\href{https://github.com/GreatWizard/reliure}{Reliure}} --- \tag{JavaScript} \tag{Node.js}\newline
+		Bind your books for e-readers. It compiles Microsoft Word DOCX, LibreOffice ODT, Markdown, LaTeX files in epub, mobi and pdf with a lot of customization.
+		\item \textbf{\href{https://github.com/GreatWizard/coverage-diff-action}{coverage-diff-action}} --- \tag{JavaScript} \tag[tagdevops]{GitHub Actions}\newline
+		Github Action that publish diff coverage report as PR comment, and create a coverage badge to display on the readme.
+		\item \textbf{\href{https://github.com/GreatWizard/lan-play-status}{Lan-Play.com}} --- \tag{JavaScript} \tag[tagframework]{Vue.js} \tag[tagdata]{GraphQL} \tag[tagcross]{Internationalization}\newline
+		List of servers for playing LAN games through Internet.
+		\item \textbf{\href{https://github.com/GreatWizard/ember-circleci}{ember-circleci}} --- \tag{JavaScript} \tag[tagframework]{EmberJS}\newline
+		CircleCI configuration generator for your Ember projects.
+		\item \textbf{\href{https://github.com/peopledoc/ember-feature-controls}{ember-feature-controls}} --- \tag{JavaScript} \tag[tagframework]{EmberJS}\newline
+		Hot plug your features: it provides an administration panel to enable or disable feature flags.
+		\item \textbf{\href{https://github.com/peopledoc/ember-reading-time}{ember-reading-time}} --- \tag{JavaScript} \tag[tagframework]{EmberJS}\newline
+		Medium-like reading time estimation for EmberJS.\@
+		\item \textbf{\href{https://github.com/peopledoc/ember-slugify}{ember-slugify}} --- \tag{JavaScript} \tag[tagframework]{EmberJS}\newline
+		Library to slugify your strings within Ember.
+		\item \textbf{\href{https://github.com/GreatWizard/notosans-fontface}{notosans-fontface}} --- \tag{JavaScript} \tag{CSS} \tag{SASS} \tag{LESS} \tag{Stylus}\newline
+		A simple package providing the Noto Sans font face.
+	\end{experienceitems}
 }
 
 \cvline[0.5em]{Contributions}{%
-	\begin{minipage}[t]{\linewidth}
-	\textbf{\href{https://github.com/adopted-ember-addons/ember-metrics}{ember-metrics}} \jstag~\emberjstag~\newline~
-	Add a new adapter for Pendo.\newline~
-	Migrate adapters to use native ES6 class.\\[0.35em]
-	\textbf{\href{https://github.com/keycap-archivist}{keycap-archivist.com}} \jstag~\gatsbytag~\reacttag~\nodejstag~\newline~
-	Add features and fixes.\newline
-	A lot of contributions visible on \href{https://github.com/GreatWizard/}{github.com/GreatWizard/}.
-	\end{minipage}
+	\begin{experienceitems}
+		\item \textbf{\href{https://github.com/adopted-ember-addons/ember-metrics}{ember-metrics}} --- \tag{JavaScript} \tag[tagframework]{EmberJS}\newline
+		Add a new adapter for Pendo. Migrate adapters to use native ES6 class.
+		\item \textbf{\href{https://github.com/keycap-archivist}{keycap-archivist.com}} --- \tag{JavaScript} \tag[tagframework]{Gatsby} \tag[tagframework]{React} \tag{Node.js}\newline
+		Add features and fixes.
+	\end{experienceitems}
+	A lot of contributions visible on \githubsocialsymbol\href{https://github.com/GreatWizard}{github.com/GreatWizard}.
 }
 
 \section{Skills}
 
 \cvline{Frontend}{
-	\textbf{Accessibility},
-	\textbf{JavaScript},
-	\textbf{EmberJS},
-	\textbf{StencilJS},
-	\textbf{Vue.js},
-	\textbf{React},
-	\textbf{Python},
-	\textbf{Django},
-	\textbf{SASS},
-	\textbf{LESS}
+	JavaScript,
+	EmberJS,
+	LitElement,
+	React,
+	StencilJS,
+	Vue.js,
+	Tailwind CSS,
+	SASS,
+	LESS,
+	BEM,
+	Accessibility,
+	Internationalization
+}
+
+\cvline{Architecture}{
+	Single Page Applications,
+	REST API,
+	GraphQL,
+	WebSocket,
+	Service Oriented Architecture,
+	Microservices,
+	Unit \& E2E tests,
+	GIT,
+	CI/CD,
+	CircleCI,
+	GitHub Actions,
+	Docker,
+	Amazon S3,
+	Google Cloud Platform,
+	Kubernetes
 }
 
 \cvline{System}{
-	\textbf{NodeJS},
+	Node.js,
+	GO,
 	Java,
-	Android,
-	JEE,
-	Hibernate,
-	Objective-C,
+	Python,
 	C\#,
 	C,
-	Shell Script
+	Objective-C,
+	Shell Script,
+	Django,
+	JEE,
+	Hibernate,
+	Android
 }
 
 \cvline{Databases \& Services}{
 	PostgreSQL,
-	Redis,
 	MySQL,
 	SQLite,
-	Oracle
+	Oracle,
+	Redis,
+	ElasticSearch
 }
 
-\cvline{Architecture}{
-	\textbf{Single Page Applications},
-	\textbf{REST API},
-	\textbf{WebSocket API},
-	Service Oriented Architecture,
-	Microservices,
-	\textbf{Unit \& E2E tests},
-	\textbf{Continuous Integration \& Continuous Deployment},
-	\textbf{GIT},
-	BEM,
-	\textbf{Docker},
-	\textbf{CircleCI},
-	\textbf{GitHub Action},
-	\textbf{Amazon S3},
-	\textbf{Google Cloud Platform},
-	\textbf{Kubernetes}
+\cvline{Artificial Intelligence}{
+	Claude,
+	Custom Claude skills,
+	AI-assisted development
 }
 
 \cvline{Methodology}{
-	\textbf{Scrum},
-	\textbf{Kanban}
+	Agile,
+	Scrum,
+	Kanban
 }
 
 \cvline{Languages}{
 	French,
-	English (TOEIC: 850) and technical vocabulary,
+	English (TOEIC:\@ 850) and technical vocabulary,
 	German (school)
 }
 
 \clearpage
+
 \section{Conferences}
 
 \cvline[0.5em]{Speaking}{%
-	\begin{minipage}[t]{\linewidth}
-	\textbf{EmberFest} -- Dublin, Ireland -- September 13, 2024\newline~
-	\href{https://guillaume.gerard.pm/talks/2024-09-13-reliure-bind-your-books-for-e-readers/}{Reliure -- Bind your books for e-readers}\\[0.35em]
-	\textbf{Paris EmberJS Lab \#6} -- Paris -- November 2019\newline~
-	\href{https://guillaume.gerard.pm/talks}{Migrer de ember-i18n à ember-intl}\newline
-	\href{https://guillaume.gerard.pm/talks}{Taking Over Server-side Rendering Websites}
-	\end{minipage}
+	\begin{experienceitems}
+		\item \textbf{EmberFest} --- Dublin, Ireland --- September 13, 2024\newline
+		\href{https://guillaume.gerard.pm/talks/2024-09-13-reliure-bind-your-books-for-e-readers/}{Reliure --- Bind your books for e-readers}
+		\item \textbf{Paris EmberJS Lab \#6} --- Paris --- November 2019\newline
+		\href{https://guillaume.gerard.pm/talks/2020-11-29-migrate-from-ember-l18n-onto-ember-intl/}{Migrer de ember-i18n à ember-intl}, \href{https://guillaume.gerard.pm/talks/2020-11-29-taking-over-server-side-rendering-websites/}{Taking Over Server-side Rendering Websites}
+	\end{experienceitems}
 }
 
-\cvline{Attendee}{
-	\begin{minipage}[t]{\linewidth}
-	\textbf{EmberFest 2016--2025} -- 9 editions attended.
-	\end{minipage}
-}
+\cvline{Attendee}{\textbf{EmberFest 2016--2025} --- 9 editions attended.}
 
 \section{Education}
 
-\cventry{2010--2013}{IT Master}{TELECOM Nancy / ESIAL}{Nancy, France}{}{Software Engineering Specialization -- Université de Lorraine, France}
+\cventry{2010--2013}{IT Master}{TELECOM Nancy / ESIAL}{Nancy, France}{}{Software Engineering Specialization --- Université de Lorraine, France}
 
 \cventry{2008--2010}{Associate's Degree in Software Development}{DUT informatique}{Nancy, France}{}{IUT Charlemagne}
 

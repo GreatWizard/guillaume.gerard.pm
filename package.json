@@ -20,7 +20,7 @@
   "scripts": {
     "update": "git -C themes/LoveIt fetch --tags origin && git -C themes/LoveIt checkout $(git -C themes/LoveIt tag -l 'v*' --sort=-v:refname | head -n 1)",
     "lint": "eslint .",
-    "latex": "cd scripts && node latex-tags.js > tags.tex && lualatex Guillaume_GERARD_Resume.tex && lualatex Guillaume_GERARD_Resume.tex && mv Guillaume_GERARD_Resume.pdf ../content/resume/"
+    "latex": "cd scripts && lualatex Guillaume_GERARD_Resume.tex && lualatex Guillaume_GERARD_Resume.tex && mv Guillaume_GERARD_Resume.pdf ../content/resume/"
   },
   "devDependencies": {
     "@eslint/js": "^9.37.0",
